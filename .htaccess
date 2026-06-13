@@ -1,0 +1,11 @@
+Options -Indexes
+RewriteEngine On
+
+# Handle API routes
+RewriteRule ^api/monitoring/?$ api/monitoring.php [L,QSA]
+RewriteRule ^api/monitoring/([0-9]+)/?$ api/monitoring.php [L,QSA,E=MONITORING_ID:$1]
+
+# Handle main app
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^$ index.php [L,QSA]
